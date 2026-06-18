@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discord Soft Font</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#0f1117;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:#1a1d24;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    opacity:0.8;
+    margin-bottom:25px;
+}
+
+textarea{
+    width:100%;
+    min-height:160px;
+    border:none;
+    outline:none;
+    resize:vertical;
+    border-radius:12px;
+    padding:15px;
+    font-size:18px;
+    background:#252932;
+    color:white;
+    margin-top:10px;
+}
+
+.counter{
+    margin-top:10px;
+    opacity:0.8;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+button{
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.copy{
+    background:#5865F2;
+    color:white;
+}
+
+.clear{
+    background:#e74c3c;
+    color:white;
+}
+
+.message{
+    margin-top:12px;
+    color:#4CAF50;
+}
+
+footer{
+    text-align:center;
+    margin-top:25px;
+    opacity:0.6;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Discord Soft Font</h1>
+
+    <p class="subtitle">
+        Convert normal text into a soft Discord-style font.
+    </p>
+
+    <h3>Input</h3>
+    <textarea
+        id="input"
+        placeholder="Type your text here..."
+    ></textarea>
+
+    <div class="counter">
+        Characters: <span id="count">0</span>
+    </div>
+
+    <h3 style="margin-top:20px;">Output</h3>
+
+    <textarea
+        id="output"
+        readonly
+        placeholder="Converted text will appear here..."
+    ></textarea>
+
+    <div class="buttons">
+        <button class="copy" onclick="copyOutput()">
+            Copy Output
+        </button>
+
+        <button class="clear" onclick="clearText()">
+            Clear
+        </button>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <footer>
+        Discord Soft Font
+    </footer>
+
+</div>
+
+<script>
+
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+const count = document.getElementById("count");
+const message = document.getElementById("message");
+
+const replacements = {
+    "A":"ɑ",
+    "a":"ɑ",
+
+    "I":"ι",
+    "i":"ι",
+
+    "L":"ℓ",
+    "l":"ℓ",
+
+    "W":"ω",
+    "w":"ω",
+
+    " ":"ㅤ"
+};
+
+input.addEventListener("input", convertText);
+
+function convertText() {
+
+    let text = input.value;
+
+    count.textContent = text.length;
+
+    let converted = "";
+
+    for (let char of text) {
+        converted += replacements[char] || char;
+    }
+
+    output.value = converted;
+}
+
+function copyOutput() {
+
+    navigator.clipboard.writeText(output.value);
+
+    message.textContent = "Copied!";
+
+    setTimeout(() => {
+        message.textContent = "";
+    }, 2000);
+}
+
+function clearText() {
+
+    input.value = "";
+    output.value = "";
+    count.textContent = "0";
+    message.textContent = "";
+}
+
+</script>
+
+</body>
+</html>
